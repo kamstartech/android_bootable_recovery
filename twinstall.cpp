@@ -292,10 +292,11 @@ static int Run_Update_Binary(const char *path, ZipWrap *Zip, int* wipe_cache, zi
 			float fraction_float = strtof(fraction_char, NULL);
 			int seconds_float = strtol(seconds_char, NULL, 10);
 
-			if (zip_verify)
+			if (zip_verify) {
 				if (DataManager::GetIntValue("is_gui_mode")) DataManager::ShowProgress(fraction_float * (1 - VERIFICATION_PROGRESS_FRAC), seconds_float);
-			else
+			} else {
 				if (DataManager::GetIntValue("is_gui_mode")) DataManager::ShowProgress(fraction_float, seconds_float);
+			}
 		} else if (strcmp(command, "set_progress") == 0) {
 			char* fraction_char = strtok(NULL, " \n");
 			float fraction_float = strtof(fraction_char, NULL);

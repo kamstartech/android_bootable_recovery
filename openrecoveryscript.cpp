@@ -607,7 +607,7 @@ void OpenRecoveryScript::Run_OpenRecoveryScript() {
 	}
 	}
 	else{
-		int op_status = OpenRecoveryScript::Run_OpenRecoveryScript_Action();
+		OpenRecoveryScript::Run_OpenRecoveryScript_Action();
 	}
 }
 

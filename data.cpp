@@ -914,7 +914,7 @@ void DataManager::SetDefaultValues()
 		res.insert(4, "-");
 
 		if (strlen(TW_MROM_REC_VERSION_STR) == sizeof("YYYYMMDD-PP")-1 &&
-		    (patch = atoi(TW_MROM_REC_VERSION_STR+sizeof("YYYYMMDD-")-1)) > 0)
+		    (patch = atoi(&TW_MROM_REC_VERSION_STR[sizeof("YYYYMMDD-")-1])) > 0)
 		{
 			char buff[5];
 			snprintf(buff, sizeof(buff), " p%d", patch);

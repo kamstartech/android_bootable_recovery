@@ -908,9 +908,7 @@ bool MultiROM::changeMounts(std::string name, bool needs_vendor)
 	PartitionManager.Copy_And_Push_Context();
 
 	TWPartition *realdata, *data, *sys, *cache;
-#ifdef MR_DEVICE_HAS_VENDOR_PARTITION
-    TWPartition *vendor = nullptr;
-#endif
+	TWPartition *vendor = nullptr;
 	std::vector<TWPartition*>& parts = PartitionManager.getPartitions();
 	for(std::vector<TWPartition*>::iterator itr = parts.begin(); itr != parts.end();) {
 		if ((*itr)->Mount_Point == "/system") {
@@ -1443,7 +1441,6 @@ bool MultiROM::flashZip(std::string rom, std::string file)
 	EdifyHacker hacker;
 	std::string boot, sysimg, loop_device;
 	DIR *dp_keep_busy[4] = { NULL, NULL, NULL, NULL };
-	TWPartition *data, *sys;
 
 	gui_print("Flashing ZIP file %s\n", file.c_str());
 	gui_print("ROM: %s\n", rom.c_str());
@@ -1663,15 +1660,12 @@ bool MultiROM::verifyZIP(const std::string& file, int &verify_status)
 
 bool MultiROM::prepareZIP(std::string& file, EdifyHacker *hacker, bool& restore_script)
 {
-	bool res = false;
 
 #ifndef USE_MINZIP
 	ZipString zip_string(MR_UPDATE_SCRIPT_NAME);
 #endif
 	size_t script_len;
 	char* script_data = NULL;
-	int itr = 0;
-	bool changed = false;
 
 	system("rm /tmp/mr_update.zip");
 
@@ -2191,7 +2185,7 @@ bool MultiROM::createSparseImage(const std::string& base, const char *img)
 	// make sparse files and format it ext4
 	char cmd[256];
 
-    char* file_contexts = NULL;
+    const char* file_contexts = NULL;
 
     if (!access("/file_contexts", F_OK)) {
         file_contexts = "/file_contexts";
@@ -3199,10 +3193,8 @@ bool MultiROM::ubuntuTouchProcess(const std::string& root, const std::string& na
 
 bool MultiROM::sailfishProcessBoot(const std::string& root)
 {
-	int rd_cmpr;
 	struct bootimg img;
 	bool res = false;
-	int ret;
 
 	gui_print("Processing boot.img for SailfishOS\n");
 	system("rm /tmp/boot.img");
@@ -3857,7 +3849,6 @@ std::string MultiROM::Create_LoopDevice(const std::string& ImageFile)
 	int loop_num;
 	struct stat info;
 	struct loop_info64 lo_info;
-    unsigned long direct_io = 1;
 
 /*
  * Alternate method to truncating (see below)

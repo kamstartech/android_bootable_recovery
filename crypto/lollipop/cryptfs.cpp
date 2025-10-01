@@ -99,6 +99,7 @@ extern "C" {
 
 #undef printf
 #define printf INFO
+#define SLOGI INFO
 
 bool Using_hex_password = false;
 
@@ -677,14 +678,19 @@ static int keymaster_create_key(struct crypt_mnt_ftr *ftr)
 
 #ifdef USE_KEYMASTER_4
 
+/* Forward declaration */
+static int get_crypt_ftr_info(char **metadata_fname, off64_t *off);
+
 /* Set sha256 checksum in structure */
 static void set_ftr_sha(struct crypt_mnt_ftr *crypt_ftr)
 {
-    SHA256_CTX c;
+    /* SHA256 field not available in this structure version */
+    (void)crypt_ftr; /* avoid unused parameter warning */
+    /* SHA256_CTX c;
     SHA256_Init(&c);
     memset(crypt_ftr->sha256, 0, sizeof(crypt_ftr->sha256));
     SHA256_Update(&c, crypt_ftr, sizeof(*crypt_ftr));
-    SHA256_Final(crypt_ftr->sha256, &c);
+    SHA256_Final(crypt_ftr->sha256, &c); */
 }
 
 

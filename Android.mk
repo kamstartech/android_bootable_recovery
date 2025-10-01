@@ -514,8 +514,8 @@ TWRP_REQUIRED_MODULES += \
 ifeq ($(TARGET_RECOVERY_IS_MULTIROM), true)
     #LOCAL_C_INCLUDES += $(LOCAL_PATH)/multirom
 
-    #MultiROM additions
-    LOCAL_ADDITIONAL_DEPENDENCIES += \
+    #MultiROM additions - using REQUIRED_MODULES instead of LOCAL_ADDITIONAL_DEPENDENCIES
+    TWRP_REQUIRED_MODULES += \
         zip \
         gnutar \
         lz4 \

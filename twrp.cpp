@@ -319,13 +319,15 @@ int main(int argc, char **argv) {
 	if ((DataManager::GetIntValue(TW_IS_ENCRYPTED) == 0 || SkipDecryption) && (TWFunc::Path_Exists(SCRIPT_FILE_TMP) || TWFunc::Path_Exists(orsFile))) {
 		OpenRecoveryScript::Run_OpenRecoveryScript();
 	}
+#ifdef TARGET_RECOVERY_IS_MULTIROM
 	if (DataManager::GetIntValue(TW_IS_ENCRYPTED) == 0)
 	{
-		if ((TWFunc::Path_Exists(SCRIPT_FILE_TMP) || TWFunc::Path_Exists(SCRIPT_FILE_CACHE)))
+		if (TWFunc::Path_Exists(SCRIPT_FILE_TMP))
 			OpenRecoveryScript::Run_OpenRecoveryScript();
 		else
 			MultiROM::executeCacheScripts();
 	}
+#endif
     //TODO: possibly cleanup the code, instead of having duplicates
 #endif //TARGET_RECOVERY_IS_MULTIROM
 
