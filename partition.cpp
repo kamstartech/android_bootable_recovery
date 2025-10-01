@@ -136,12 +136,14 @@ enum TW_FSTAB_FLAGS {
 	TWFLAG_DISPLAY,
 	TWFLAG_ENCRYPTABLE,
 	TWFLAG_FILEENCRYPTION,
+	TWFLAG_METADATA_ENCRYPTION,
 	TWFLAG_FLASHIMG,
 	TWFLAG_FORCEENCRYPT,
 	TWFLAG_FSFLAGS,
 	TWFLAG_IGNOREBLKID,
 	TWFLAG_LENGTH,
 	TWFLAG_MOUNTTODECRYPT,
+	TWFLAG_QUOTA,
 	TWFLAG_REMOVABLE,
 	TWFLAG_RETAINLAYOUTVERSION,
 	TWFLAG_SETTINGSSTORAGE,
@@ -185,12 +187,14 @@ const struct flag_list tw_flags[] = {
 	{ "display=",               TWFLAG_DISPLAY },
 	{ "encryptable=",           TWFLAG_ENCRYPTABLE },
 	{ "fileencryption=",        TWFLAG_FILEENCRYPTION },
+	{ "metadata_encryption=",   TWFLAG_METADATA_ENCRYPTION },
 	{ "flashimg",               TWFLAG_FLASHIMG },
 	{ "forceencrypt=",          TWFLAG_FORCEENCRYPT },
 	{ "fsflags=",               TWFLAG_FSFLAGS },
 	{ "ignoreblkid",            TWFLAG_IGNOREBLKID },
 	{ "length=",                TWFLAG_LENGTH },
 	{ "mounttodecrypt",         TWFLAG_MOUNTTODECRYPT },
+	{ "quota",                  TWFLAG_QUOTA },
 	{ "removable",              TWFLAG_REMOVABLE },
 	{ "retainlayoutversion",    TWFLAG_RETAINLAYOUTVERSION },
 	{ "settingsstorage",        TWFLAG_SETTINGSSTORAGE },
@@ -908,6 +912,11 @@ void TWPartition::Apply_TW_Flag(const unsigned flag, const char* str, const bool
 				LOGINFO("FBE contents '%s', filenames '%s'\n", FBE_contents.c_str(), FBE_filenames.c_str());
 			}
 			break;
+		case TWFLAG_METADATA_ENCRYPTION:
+			// This flag isn't directly used by TWRP but may be needed for Android 10+ encryption
+			// We just log it for now
+			LOGINFO("metadata_encryption flag found: %s\n", str);
+			break;
 		case TWFLAG_FLASHIMG:
 			Can_Flash_Img = val;
 			break;
@@ -922,6 +931,11 @@ void TWPartition::Apply_TW_Flag(const unsigned flag, const char* str, const bool
 			break;
 		case TWFLAG_MOUNTTODECRYPT:
 			Mount_To_Decrypt = val;
+			break;
+		case TWFLAG_QUOTA:
+			// This flag is part of newer TWRP versions for quota support
+			// We just log it for now as it doesn't require specific handling
+			LOGINFO("quota flag found\n");
 			break;
 		case TWFLAG_REMOVABLE:
 			Removable = val;
